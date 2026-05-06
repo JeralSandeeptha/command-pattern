@@ -1,38 +1,17 @@
-// client code
-// get sql databases and use them without createing their objects directly
-import { NoSQLDatabaseFactory } from "./factory/factories/NoSQLDatabaseFactory.js";
-import { SQLDatabaseFactory } from "./factory/factories/SQLDatabaseFactory.js";
+import { Bulb } from "./classes/Bulb.js";
+import { RemoteInvoker } from "./classes/RemoteInvoker.js";
+import { TurnOffCommand } from "./classes/TurnOffCommand.js";
+import { TurnOnCommand } from "./classes/TurnOnCommand.js";
 
-// using NoSQL database factory to create NoSQL databases
-const noSqlDatabaseFactory = new NoSQLDatabaseFactory();
+const bulb = new Bulb();
+const remote = new RemoteInvoker();
 
-const mongoDB = noSqlDatabaseFactory.createDatabase("MongoDb");
-mongoDB.connect(); 
-mongoDB.disconnect();
+// commands
+const onCmd = new TurnOnCommand(bulb);
+const offCmd = new TurnOffCommand(bulb);
 
-const mariaDB = noSqlDatabaseFactory.createDatabase("MariaDb");
-mariaDB.connect();
-mariaDB.disconnect();
+remote.setCommand(onCmd);
+remote.pressButton();
 
-///////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////
-
-// using SQL database factory to create SQL databases
-const sqlDatabaseFactory = new SQLDatabaseFactory();
-
-const mySQLDatabase = sqlDatabaseFactory.createDatabase("MySql");
-mySQLDatabase.connect();
-mySQLDatabase.disconnect();
-
-const postgreSQLDatabase = sqlDatabaseFactory.createDatabase("PostgreSql");
-postgreSQLDatabase.connect();
-postgreSQLDatabase.disconnect();
-
-///////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////
+remote.setCommand(offCmd);
+remote.pressButton();
